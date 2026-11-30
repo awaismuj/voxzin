@@ -10,7 +10,7 @@ export function ArticleList({ data, basePath }: { data: Paginated<ArticleSummary
   const joiner = basePath.includes('?') ? '&' : '?';
   const href = (p: number) => {
     if (p <= 1) return basePath;
-    return basePath.includes('?') ? `${basePath}${joiner}page=${p}` : `${basePath}/page/${p}`;
+    return `${basePath}${joiner}page=${p}`;
   };
   return (
     <>

@@ -14,7 +14,7 @@ export async function generateMetadata({
   const page = parsePage((await searchParams).page);
   return {
     title: page > 1 ? `Latest - Page ${page}` : 'Latest',
-    alternates: { canonical: page > 1 ? `/latest/page/${page}` : '/latest' },
+    alternates: { canonical: page > 1 ? `/latest?page=${page}` : '/latest' },
   };
 }
 

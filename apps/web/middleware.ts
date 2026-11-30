@@ -6,10 +6,9 @@ const canonicalSite = new URL(SITE_URL);
 
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  if (request.nextUrl.hostname === `www.${canonicalSite.hostname}`) {
-    const url = new URL(request.url);
-    url.protocol = canonicalSite.protocol;
-    url.host = canonicalSite.host;
+  const requestHost = request.headers.get('host')?.split(':')[0]?.toLowerCase();
+  if (requestHost === `www.${canonicalSite.hostname}` || request.nextUrl.hostname === `www.${canonicalSite.hostname}`) {
+    const url = new URL(`${request.nextUrl.pathname}${request.nextUrl.search}`, SITE_URL);
     return NextResponse.redirect(url, 308);
   }
   if (pathname === '/api/v1' || pathname.startsWith('/api/v1/')) return NextResponse.next();

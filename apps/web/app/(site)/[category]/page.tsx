@@ -20,7 +20,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const cat = await findCategory((await params).category);
   if (!cat) return {};
   const page = parsePage((await searchParams).page);
-  const canonical = page > 1 ? `/${cat.slug}/page/${page}` : `/${cat.slug}`;
+  const canonical = page > 1 ? `/${cat.slug}?page=${page}` : `/${cat.slug}`;
   const title = page > 1 ? `${cat.name} - Page ${page}` : cat.name;
   return {
     title,
