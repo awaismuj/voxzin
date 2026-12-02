@@ -278,7 +278,17 @@ export class CatalogService implements OnModuleInit {
           title: 1,
           slug: 1,
           publishedAt: 1,
-          seoTitleText: { $trim: { input: { $ifNull: ['$seoTitle', ''] } } },
+          seoTitleText: {
+            $trim: {
+              input: {
+                $cond: [
+                  { $gt: [{ $strLenCP: { $trim: { input: { $ifNull: ['$seoTitle', ''] } } } }, 0] },
+                  '$seoTitle',
+                  { $ifNull: ['$title', ''] },
+                ],
+              },
+            },
+          },
           descriptionText: {
             $trim: {
               input: {

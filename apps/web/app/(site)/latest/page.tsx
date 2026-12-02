@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArticleList } from '@/components/article-list';
 import { getArticles } from '@/lib/api';
 import { parsePage } from '@/lib/page';
@@ -14,12 +14,13 @@ export async function generateMetadata({
   const page = parsePage((await searchParams).page);
   return {
     title: page > 1 ? `Latest - Page ${page}` : 'Latest',
-    alternates: { canonical: page > 1 ? `/latest?page=${page}` : '/latest' },
+    alternates: { canonical: page > 1 ? `/latest/page/${page}` : '/latest' },
   };
 }
 
 export default async function LatestPage({ searchParams }: { searchParams: Promise<{ page?: string | string[] }> }) {
   const page = parsePage((await searchParams).page);
+  if (page > 1) permanentRedirect(`/latest/page/${page}`);
   const data = await getArticles({ page });
   if (page > data.totalPages) notFound();
   return (

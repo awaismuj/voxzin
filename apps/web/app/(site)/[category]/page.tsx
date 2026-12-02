@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { ArticleList } from '@/components/article-list';
 import { getArticles, getCategories } from '@/lib/api';
 import { parsePage } from '@/lib/page';
@@ -20,7 +20,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const cat = await findCategory((await params).category);
   if (!cat) return {};
   const page = parsePage((await searchParams).page);
-  const canonical = page > 1 ? `/${cat.slug}?page=${page}` : `/${cat.slug}`;
+  const canonical = page > 1 ? `/${cat.slug}/page/${page}` : `/${cat.slug}`;
   const title = page > 1 ? `${cat.name} - Page ${page}` : cat.name;
   return {
     title,
@@ -40,6 +40,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const cat = await findCategory((await params).category);
   if (!cat) notFound();
   const page = parsePage((await searchParams).page);
+  if (page > 1) permanentRedirect(`/${cat.slug}/page/${page}`);
   const data = await getArticles({ category: cat.slug, page });
   if (page > data.totalPages) notFound();
   return (

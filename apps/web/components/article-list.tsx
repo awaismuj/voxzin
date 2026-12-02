@@ -7,10 +7,9 @@ export function ArticleList({ data, basePath }: { data: Paginated<ArticleSummary
   if (data.items.length === 0) {
     return <EmptyState title="Nothing here yet" body="Stories in this section will appear once they are published." />;
   }
-  const joiner = basePath.includes('?') ? '&' : '?';
   const href = (p: number) => {
     if (p <= 1) return basePath;
-    return `${basePath}${joiner}page=${p}`;
+    return basePath.includes('?') ? `${basePath}&page=${p}` : `${basePath}/page/${p}`;
   };
   return (
     <>
