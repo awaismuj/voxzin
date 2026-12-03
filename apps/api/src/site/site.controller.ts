@@ -15,8 +15,8 @@ export class SiteController {
   @Get('settings')
   @Header('Cache-Control', 'public, s-maxage=300')
   async publicSettings() {
-    const s = await this.settings.findOne({ key: 'main' }).select('brandName tagline contactEmail social').lean();
-    return s ?? { brandName: 'VoxZin', tagline: "The Voice of What's Trending.", contactEmail: '', social: {} };
+    const s = await this.settings.findOne({ key: 'main' }).select('brandName tagline contactEmail googleSiteVerification social').lean();
+    return s ?? { brandName: 'VoxZin', tagline: "The Voice of What's Trending.", contactEmail: '', googleSiteVerification: '', social: {} };
   }
 
   @Get('sitemap')

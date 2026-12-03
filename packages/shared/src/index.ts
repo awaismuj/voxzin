@@ -424,6 +424,7 @@ export const settingsInput = z.object({
   brandName: z.string().trim().min(2).max(60),
   tagline: z.string().trim().max(120).default(''),
   contactEmail: z.union([emailSchema, z.literal('')]).default(''),
+  googleSiteVerification: z.string().trim().max(200).regex(/^[A-Za-z0-9_=-]*$/).default(''),
   publishingTargetPerDay: z.coerce.number().int().min(1).max(50).default(6),
   social: z
     .object({

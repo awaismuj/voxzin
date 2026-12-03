@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { adminFetch } from '@/lib/admin-client';
 import { btn, card, input, label } from './ui';
 
-type S = { brandName: string; tagline: string; contactEmail: string; publishingTargetPerDay: number; social?: { x?: string; facebook?: string; youtube?: string; linkedin?: string } };
+type S = { brandName: string; tagline: string; contactEmail: string; googleSiteVerification?: string; publishingTargetPerDay: number; social?: { x?: string; facebook?: string; youtube?: string; linkedin?: string } };
 
 export function SettingsForm({ initial }: { initial: S }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -14,7 +14,7 @@ export function SettingsForm({ initial }: { initial: S }) {
     const g = (k: string) => String(f.get(k) ?? '');
     try {
       await adminFetch('/admin/settings', { method: 'PUT', body: {
-        brandName: g('brandName'), tagline: g('tagline'), contactEmail: g('contactEmail'), publishingTargetPerDay: Number(g('target')),
+        brandName: g('brandName'), tagline: g('tagline'), contactEmail: g('contactEmail'), googleSiteVerification: g('googleSiteVerification'), publishingTargetPerDay: Number(g('target')),
         social: { x: g('x'), facebook: g('facebook'), youtube: g('youtube'), linkedin: g('linkedin') },
       } });
       setMsg({ ok: true, text: 'Settings saved.' });
@@ -28,6 +28,8 @@ export function SettingsForm({ initial }: { initial: S }) {
       {field('brandName', 'Brand name', initial.brandName)}
       {field('tagline', 'Tagline', initial.tagline)}
       {field('contactEmail', 'Contact email', initial.contactEmail, 'email')}
+      {field('googleSiteVerification', 'Google Search Console verification code', initial.googleSiteVerification)}
+      <p className="text-xs text-muted">Paste only the content value from Google’s HTML verification meta tag. Save, wait for the public page metadata to update, then verify ownership in Search Console.</p>
       {field('target', 'Daily publishing target (articles)', initial.publishingTargetPerDay, 'number')}
       {field('x', 'X link (https)', initial.social?.x, 'url')}
       {field('facebook', 'Facebook link (https)', initial.social?.facebook, 'url')}

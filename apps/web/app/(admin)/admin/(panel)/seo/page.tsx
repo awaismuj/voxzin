@@ -58,6 +58,7 @@ export default async function SeoAdminPage() {
         <p className="mt-1 text-sm text-muted">Submit both the main sitemap and Google News sitemap in Search Console, then monitor their status, indexing, and search performance there. VoxZin does not access your Search Console account.</p>
         <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
           <li><a className="text-accent-ink underline" href="https://search.google.com/search-console/" target="_blank" rel="noopener noreferrer">Open Google Search Console</a></li>
+          <li><Link className="text-accent-ink underline" href="/admin/settings">Configure Search Console site verification</Link></li>
           <li><a className="text-accent-ink underline" href={`${SITE_URL}/sitemap.xml`} target="_blank" rel="noopener noreferrer">View XML sitemap</a></li>
           <li><a className="text-accent-ink underline" href={`${SITE_URL}/news-sitemap.xml`} target="_blank" rel="noopener noreferrer">View Google News sitemap</a></li>
           <li><a className="text-accent-ink underline" href={`${SITE_URL}/robots.txt`} target="_blank" rel="noopener noreferrer">View robots.txt</a></li>

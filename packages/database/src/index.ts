@@ -242,6 +242,7 @@ export const SiteSettingsSchema = new Schema(
     brandName: { type: String, default: 'VoxZin' },
     tagline: { type: String, default: "The Voice of What's Trending." },
     contactEmail: { type: String, default: '' },
+    googleSiteVerification: { type: String, default: '', maxlength: 200 },
     publishingTargetPerDay: { type: Number, default: 6 },
     social: { x: String, facebook: String, youtube: String, linkedin: String },
   },

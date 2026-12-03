@@ -30,7 +30,7 @@ export const getHome = () => request<HomeFeed>('/home');
 export const getHomepageFeedback = () => request<{ items: HomepageFeedbackDto[] }>('/feedback/home', 30);
 export const getCategories = () => request<CategoryDto[]>('/categories', 300);
 export const getCountries = () => request<CountryDto[]>('/countries', 300);
-export const getPublicSettings = () => request<{ brandName: string; tagline: string; contactEmail: string; social?: Record<string, string> }>('/settings', 300);
+export const getPublicSettings = () => request<{ brandName: string; tagline: string; contactEmail: string; googleSiteVerification?: string; social?: Record<string, string> }>('/settings', 300);
 export const getArticle = cache((slug: string) => request<ArticleDetail>(`/articles/${encodeURIComponent(slug)}`));
 export const getArticleFeedback = (slug: string, page = 1) =>
   request<Paginated<ArticleFeedbackDto>>(`/articles/${encodeURIComponent(slug)}/feedback?page=${page}`, 30);

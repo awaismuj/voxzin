@@ -18,9 +18,18 @@ import {
   mediaListQuery,
   mediaMetadataInput,
   newsletterOneClickInput,
+  settingsInput,
   slugSchema,
   slugify,
 } from './index';
+
+describe('admin site settings', () => {
+  it('accepts a Google verification token and rejects markup', () => {
+    const settings = { brandName: 'VoxZin', googleSiteVerification: 'valid_token-123=' };
+    expect(settingsInput.safeParse(settings).success).toBe(true);
+    expect(settingsInput.safeParse({ ...settings, googleSiteVerification: '<script>bad</script>' }).success).toBe(false);
+  });
+});
 
 describe('slugSchema', () => {
   it('accepts normal slugs', () => expect(slugSchema.safeParse('internet-culture').success).toBe(true));
