@@ -12,12 +12,7 @@ export default async function EditArticle({ params }: { params: Promise<{ id: st
       adminGet<{ _id: string; name: string }[]>('/admin/categories'), adminGet<{ _id: string; name: string; slug: string }[]>('/admin/authors'),
       adminGet<{ previous: { id: string; title: string } | null; next: { id: string; title: string } | null }>(`/admin/articles/${id}/navigation`),
     ]);
-    return (
-      <div>
-        <h1 className="mb-6 font-serif text-3xl font-semibold">Edit article</h1>
-        <ArticleEditor key={`${id}-${article.status}`} role={me!.role} categories={categories} authors={authors} initial={article} navigation={navigation} />
-      </div>
-    );
+    return <ArticleEditor key={`${id}-${article.status}`} role={me!.role} categories={categories} authors={authors} initial={article} navigation={navigation} />;
   } catch (e) {
     if (e instanceof ApiError && (e.status === 404 || e.status === 400)) notFound();
     throw e;

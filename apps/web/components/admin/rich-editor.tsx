@@ -10,7 +10,6 @@ import StarterKit from '@tiptap/starter-kit';
 import { EditorContent, useEditor } from '@tiptap/react';
 import { useEffect, useState } from 'react';
 import { MediaPicker } from './media-picker';
-import { btnGhost } from './ui';
 
 const ArticleImage = Image.extend({
   addAttributes() {
@@ -41,7 +40,7 @@ export function RichEditor({ value, onChange }: { value: string; onChange: (html
       Table.configure({ resizable: false }), TableRow, TableHeader, TableCell,
     ],
     content: value,
-    editorProps: { attributes: { class: 'article-body min-h-[22rem] rounded-b-md border border-line bg-surface p-4 focus:outline-none', 'aria-label': 'Article body' } },
+    editorProps: { attributes: { class: 'article-body min-h-[32rem] rounded-b-xl border border-line bg-surface px-5 py-6 focus:outline-none sm:px-8 sm:py-8', 'aria-label': 'Article body' } },
     onUpdate: ({ editor: e }) => onChange(e.getHTML()),
     onSelectionUpdate: ({ editor: e }) => {
       const selected = e.isActive('image');
@@ -61,7 +60,16 @@ export function RichEditor({ value, onChange }: { value: string; onChange: (html
   if (!editor) return <div className="h-96 animate-pulse rounded-md bg-line" />;
 
   const b = (label: string, run: () => void, active = false) => (
-    <button key={label} type="button" onClick={run} aria-pressed={active} className={`${btnGhost} ${active ? 'bg-bg ring-1 ring-accent' : ''}`}>{label}</button>
+    <button
+      key={label}
+      type="button"
+      onClick={run}
+      aria-pressed={active}
+      title={label}
+      className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors sm:text-sm ${active ? 'border-accent bg-bg text-accent-ink' : 'border-transparent text-ink hover:border-line hover:bg-surface'}`}
+    >
+      {label}
+    </button>
   );
   const c = () => editor.chain().focus();
 
@@ -75,12 +83,13 @@ export function RichEditor({ value, onChange }: { value: string; onChange: (html
 
   return (
     <div>
-      <div className="flex flex-wrap gap-1 rounded-t-md border border-b-0 border-line bg-bg p-2" role="toolbar" aria-label="Formatting">
-        <select aria-label="Block type" className="rounded-md border border-line bg-surface px-2 text-sm"
+      <div className="flex flex-wrap items-center gap-1.5 rounded-t-xl border border-b-0 border-line bg-bg p-2.5 sm:p-3" role="toolbar" aria-label="Article formatting">
+        <select aria-label="Block type" className="h-9 max-w-36 rounded-md border border-line bg-surface px-2 text-xs sm:text-sm"
           value={[1,2,3,4,5,6].find((l) => editor.isActive('heading', { level: l }))?.toString() ?? 'p'}
           onChange={(e) => (e.target.value === 'p' ? c().setParagraph().run() : c().toggleHeading({ level: Number(e.target.value) as 1 | 2 | 3 | 4 | 5 | 6 }).run())}>
           <option value="p">Paragraph</option>{[1,2,3,4,5,6].map((l) => <option key={l} value={l}>Heading {l}</option>)}
         </select>
+        <span aria-hidden="true" className="mx-1 hidden h-6 border-l border-line sm:block" />
         {b('Bold', () => c().toggleBold().run(), editor.isActive('bold'))}
         {b('Italic', () => c().toggleItalic().run(), editor.isActive('italic'))}
         {b('Bullets', () => c().toggleBulletList().run(), editor.isActive('bulletList'))}
@@ -91,7 +100,7 @@ export function RichEditor({ value, onChange }: { value: string; onChange: (html
         <MediaPicker triggerLabel="Image" onSelect={({ url, alt }) => c().setImage({ src: url, alt }).run()} />
         <select
           aria-label="Image alignment"
-          className="rounded-md border border-line bg-surface px-2 text-sm"
+          className="h-9 max-w-32 rounded-md border border-line bg-surface px-2 text-xs sm:text-sm"
           disabled={!image.selected}
           value={image.alignment}
           onChange={(e) => {
@@ -104,7 +113,7 @@ export function RichEditor({ value, onChange }: { value: string; onChange: (html
         </select>
         <select
           aria-label="Image size"
-          className="rounded-md border border-line bg-surface px-2 text-sm"
+          className="h-9 max-w-28 rounded-md border border-line bg-surface px-2 text-xs sm:text-sm"
           disabled={!image.selected}
           value={image.size}
           onChange={(e) => {
@@ -117,6 +126,7 @@ export function RichEditor({ value, onChange }: { value: string; onChange: (html
         </select>
         {b('Table', () => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run())}
         {b('Divider', () => c().setHorizontalRule().run())}
+        <span aria-hidden="true" className="mx-1 hidden h-6 border-l border-line sm:block" />
         {b('Undo', () => c().undo().run())}
         {b('Redo', () => c().redo().run())}
       </div>
