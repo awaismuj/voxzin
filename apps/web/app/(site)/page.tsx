@@ -6,9 +6,10 @@ import { EmptyState } from '@/components/empty-state';
 import { Hero } from '@/components/hero';
 import { Ticker } from '@/components/ticker';
 import { getHome, getHomepageFeedback } from '@/lib/api';
+import { SITE_URL } from '@/lib/site';
 
 export const metadata: Metadata = {
-  alternates: { canonical: '/' },
+  alternates: { canonical: `${SITE_URL}/` },
 };
 
 export const dynamic = 'force-dynamic';
