@@ -29,7 +29,7 @@ export function SettingsForm({ initial }: { initial: S }) {
       {field('tagline', 'Tagline', initial.tagline)}
       {field('contactEmail', 'Contact email', initial.contactEmail, 'email')}
       {field('googleSiteVerification', 'Google Search Console verification code', initial.googleSiteVerification)}
-      <p className="text-xs text-muted">Paste only the content value from Google’s HTML verification meta tag. Save, wait for the public page metadata to update, then verify ownership in Search Console.</p>
+      <p className="text-xs text-muted">For HTML-tag verification, paste only the content value from Google’s meta tag. Save, confirm the tag appears in the public page source, then verify in Search Console. DNS verification is managed at your DNS provider and is not configured here.</p>
       {field('target', 'Daily publishing target (articles)', initial.publishingTargetPerDay, 'number')}
       {field('x', 'X link (https)', initial.social?.x, 'url')}
       {field('facebook', 'Facebook link (https)', initial.social?.facebook, 'url')}

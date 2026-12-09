@@ -6,7 +6,7 @@ import { ArticleBody } from '@/components/article-body';
 import { ArticleFeedback } from '@/components/article-feedback';
 import { StoryFrame } from '@/components/story-frame';
 import { ApiError, getArticle, getArticleFeedback } from '@/lib/api';
-import { absoluteUrl, SITE_NAME, SITE_URL } from '@/lib/site';
+import { absoluteUrl, getArticleCanonicalUrl, SITE_NAME, SITE_URL } from '@/lib/site';
 import { formatDate } from '@/lib/utils';
 import { getYouTubeVideoId } from '@voxzin/shared';
 
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: a.seo.title,
     description: a.seo.description,
     authors: [{ name: a.author.name }],
-    alternates: { canonical: a.seo.canonicalUrl ?? `/articles/${a.slug}` },
+    alternates: { canonical: getArticleCanonicalUrl({ slug: a.slug, canonicalUrl: a.seo.canonicalUrl }) },
     openGraph: {
       type: 'article',
       url,
