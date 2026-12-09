@@ -30,6 +30,9 @@ export function SafeStoryImage({
       fill
       sizes={sizes}
       priority={priority}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchPriority={priority ? 'high' : undefined}
+      quality={65}
       decoding="async"
       onError={() => setFailed(true)}
       className={`${PLACEHOLDER} ${fitClass}`}
