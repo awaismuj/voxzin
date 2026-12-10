@@ -31,7 +31,7 @@ const config: NextConfig = {
   reactStrictMode: true,
   images: {
     deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
-    imageSizes: [32, 48, 64, 96, 128, 256, 384],
+    imageSizes: [32, 48, 64, 96, 128, 256, 320, 384, 400],
     formats: ['image/webp'],
     minimumCacheTTL: 31_536_000,
     remotePatterns: process.env.MEDIA_HOSTNAME

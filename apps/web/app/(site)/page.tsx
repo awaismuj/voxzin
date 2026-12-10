@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArticleCard } from '@/components/article-card';
+import { ArticleCard, HOME_ARTICLE_CARD_SIZES } from '@/components/article-card';
 import { CategoryBar } from '@/components/category-bar';
 import { EmptyState } from '@/components/empty-state';
 import { Hero } from '@/components/hero';
@@ -41,7 +41,7 @@ export default async function HomePage() {
             <Link href="/latest" className="text-sm font-medium text-accent-ink hover:underline">All latest</Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {feed.topStories.map((article) => <ArticleCard key={article.id} article={article} />)}
+            {feed.topStories.map((article) => <ArticleCard key={article.id} article={article} sizes={HOME_ARTICLE_CARD_SIZES} />)}
           </div>
         </section>
       )}
@@ -53,7 +53,7 @@ export default async function HomePage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {feed.featured.map((a) => (
-              <ArticleCard key={a.id} article={a} />
+              <ArticleCard key={a.id} article={a} sizes={HOME_ARTICLE_CARD_SIZES} />
             ))}
           </div>
         </section>
