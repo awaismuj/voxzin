@@ -230,8 +230,10 @@ export interface TrendTopicDto {
   related: { slug: string; title: string }[];
 }
 
+export const MIN_INDEXABLE_TREND_DESCRIPTION_LENGTH = 300;
+
 export function hasIndexableTrendDescription(description?: string | null): boolean {
-  return Boolean(description?.trim());
+  return (description?.trim().length ?? 0) >= MIN_INDEXABLE_TREND_DESCRIPTION_LENGTH;
 }
 
 export function auditArticleHeadings(html: string): {

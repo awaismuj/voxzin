@@ -70,4 +70,26 @@ export class SiteController {
       latestPages: Math.min(1000, Math.max(1, Math.ceil(articleCount / 12))),
     };
   }
+
+  @Get('news-sitemap')
+  @Header('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=600')
+  async newsSitemap() {
+    const now = new Date();
+    const cutoff = new Date(now.getTime() - 48 * 60 * 60 * 1000);
+    const articles = await this.articles
+      .find({ status: 'published', publishedAt: { $gte: cutoff, $lte: now } })
+      .select('slug title publishedAt canonicalUrl')
+      .sort({ publishedAt: -1 })
+      .limit(1000)
+      .lean<{ slug: string; title: string; publishedAt: Date; canonicalUrl?: string }[]>();
+
+    return {
+      articles: articles.map((article) => ({
+        slug: article.slug,
+        title: article.title,
+        publishedAt: article.publishedAt.toISOString(),
+        canonicalUrl: article.canonicalUrl ?? null,
+      })),
+    };
+  }
 }

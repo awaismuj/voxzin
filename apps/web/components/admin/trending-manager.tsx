@@ -114,7 +114,9 @@ export function TrendingManager({ items, status, country, countries }: { items: 
             </div>
             {open === t.id && (
               <div className="space-y-4 border-t border-line pt-4">
-                <div><label className={label} htmlFor={`d-${t.id}`}>Researched explanation (why it’s trending, with context)</label>
+                <div>
+                  <label className={label} htmlFor={`d-${t.id}`}>Researched explanation (why it’s trending, with context)</label>
+                  <p className="mb-2 text-xs text-muted">Search engines index topic pages only when this original explanation is at least 300 characters; shorter pages stay out of search and the sitemap.</p>
                   <textarea id={`d-${t.id}`} rows={5} className={input} value={draft.description} onChange={(e) => setDraft({ ...draft, description: e.target.value })} /></div>
                 <div><label className={label} htmlFor={`k-${t.id}`}>Related keywords (comma separated)</label>
                   <input id={`k-${t.id}`} className={input} value={draft.keywords} onChange={(e) => setDraft({ ...draft, keywords: e.target.value })} /></div>

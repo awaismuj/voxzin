@@ -1,4 +1,4 @@
-import { getSitemapData } from '@/lib/api';
+import { getNewsSitemapData } from '@/lib/api';
 import { isCanonicalArticle, SITE_NAME, SITE_URL } from '@/lib/site';
 
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,7 @@ const WINDOW_MS = 48 * 3_600_000; // Google News only reads articles from the la
 /** Google News sitemap: the articles published in the last 48 hours, newest first (max 1000). */
 export async function GET() {
   const cutoff = Date.now() - WINDOW_MS;
-  const { articles } = await getSitemapData();
+  const { articles } = await getNewsSitemapData();
   const recent = articles
     .filter((article) => isCanonicalArticle(article) && new Date(article.publishedAt).getTime() >= cutoff)
     .slice(0, 1000);

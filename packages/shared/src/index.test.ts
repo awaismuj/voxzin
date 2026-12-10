@@ -50,8 +50,10 @@ describe('listArticlesQuery', () => {
 });
 
 describe('hasIndexableTrendDescription', () => {
-  it('only treats non-empty descriptions as indexable', () => {
-    expect(hasIndexableTrendDescription('A researched topic description.')).toBe(true);
+  it('only treats substantive researched descriptions as indexable', () => {
+    expect(hasIndexableTrendDescription('A researched topic description.')).toBe(false);
+    expect(hasIndexableTrendDescription('x'.repeat(299))).toBe(false);
+    expect(hasIndexableTrendDescription('x'.repeat(300))).toBe(true);
     expect(hasIndexableTrendDescription('  ')).toBe(false);
     expect(hasIndexableTrendDescription(undefined)).toBe(false);
   });

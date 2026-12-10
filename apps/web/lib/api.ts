@@ -51,3 +51,6 @@ export const getSitemapData = () => request<{
   categories: { slug: string; pages: number }[];
   latestPages: number;
 }>('/sitemap', 300);
+export const getNewsSitemapData = () => request<{
+  articles: { slug: string; title: string; publishedAt: string; canonicalUrl: string | null }[];
+}>('/news-sitemap', 300);
