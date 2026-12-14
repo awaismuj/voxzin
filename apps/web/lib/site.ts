@@ -1,4 +1,6 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://voxzin.com').replace(/\/+$/, '');
+export const GOOGLE_SITE_VERIFICATION =
+  process.env.GOOGLE_SITE_VERIFICATION?.trim().match(/^[A-Za-z0-9_=-]+$/)?.[0] ?? '';
 export const SITE_NAME = 'VoxZin';
 export const SITE_TAGLINE = "The Voice of What's Trending.";
 

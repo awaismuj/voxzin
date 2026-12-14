@@ -55,7 +55,7 @@ export default async function SeoAdminPage() {
 
       <section className={card}>
         <h2 className="text-lg font-semibold">Site discovery and monitoring</h2>
-        <p className="mt-1 text-sm text-muted">Submit both the main sitemap and Google News sitemap in Search Console, then monitor their status, indexing, and search performance there. VoxZin does not access your Search Console account.</p>
+        <p className="mt-1 text-sm text-muted">Submit the main sitemap in Search Console. The News sitemap only lists articles published in the last 48 hours and is intended for eligible Google News publishers; it may be empty and does not replace the main sitemap. VoxZin does not access your Search Console account.</p>
         <ul className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
           <li><a className="text-accent-ink underline" href="https://search.google.com/search-console/" target="_blank" rel="noopener noreferrer">Open Google Search Console</a></li>
           <li><Link className="text-accent-ink underline" href="/admin/settings">Configure Search Console site verification</Link></li>

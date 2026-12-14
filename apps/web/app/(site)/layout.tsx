@@ -2,16 +2,17 @@ import type { Metadata } from 'next';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { getPublicSettings } from '@/lib/api';
-import { SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
+import { GOOGLE_SITE_VERIFICATION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site';
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getPublicSettings().catch((error: unknown) => {
     console.error('Unable to load Google Search Console verification metadata', error);
     return null;
   });
+  const verification = settings?.googleSiteVerification || GOOGLE_SITE_VERIFICATION;
   return {
-    verification: settings?.googleSiteVerification
-      ? { google: settings.googleSiteVerification }
+    verification: verification
+      ? { google: verification }
       : undefined,
   };
 }
