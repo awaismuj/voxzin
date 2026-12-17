@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArticleList } from '@/components/article-list';
 import { getArticles } from '@/lib/api';
+import { getLatestDescription } from '@/lib/site';
 
 export const revalidate = 300;
 
@@ -17,6 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = parsePageParam((await params).page);
   return {
     title: `Latest - Page ${page}`,
+    description: getLatestDescription(page),
     alternates: { canonical: `/latest/page/${page}` },
   };
 }

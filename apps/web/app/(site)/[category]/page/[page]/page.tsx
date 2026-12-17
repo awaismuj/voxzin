@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArticleList } from '@/components/article-list';
 import { getArticles, getCategories } from '@/lib/api';
+import { getCategoryMetadata } from '@/lib/site';
 
 export const revalidate = 300;
 
@@ -13,26 +14,24 @@ function parsePageParam(raw: string) {
   return page;
 }
 
-async function loadCategory(slug: string) {
-  const category = (await getCategories()).find((item) => item.slug === slug);
-  if (!category) notFound();
-  return category;
-}
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category: slug, page: rawPage } = await params;
-  const category = await loadCategory(slug);
+  const categories = await getCategories();
+  const category = categories.find((item) => item.slug === slug);
+  if (!category) notFound();
   const page = parsePageParam(rawPage);
+  const { title, description } = getCategoryMetadata(category, categories, page);
   return {
-    title: `${category.name} - Page ${page}`,
-    description: category.description,
+    title,
+    description,
     alternates: { canonical: `/${category.slug}/page/${page}` },
   };
 }
 
 export default async function CategoryPage({ params }: Props) {
   const { category: slug, page: rawPage } = await params;
-  const category = await loadCategory(slug);
+  const category = (await getCategories()).find((item) => item.slug === slug);
+  if (!category) notFound();
   const page = parsePageParam(rawPage);
   const data = await getArticles({ category: category.slug, page });
   if (page > data.totalPages) notFound();

@@ -6,7 +6,7 @@ import { ArticleBody } from '@/components/article-body';
 import { ArticleFeedback } from '@/components/article-feedback';
 import { StoryFrame } from '@/components/story-frame';
 import { ApiError, getArticle, getArticleFeedback } from '@/lib/api';
-import { absoluteUrl, getArticleCanonicalUrl, SITE_NAME, SITE_URL } from '@/lib/site';
+import { absoluteUrl, getArticleCanonicalUrl, SITE_NAME, SITE_URL, truncateMetadataText } from '@/lib/site';
 import { formatDate } from '@/lib/utils';
 import { getYouTubeVideoId } from '@voxzin/shared';
 
@@ -28,17 +28,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (a.slug !== slug) permanentRedirect(`/articles/${a.slug}`);
   const url = `${SITE_URL}/articles/${a.slug}`;
   const image = a.image ? absoluteUrl(a.image.url) : undefined;
+  const title = truncateMetadataText(a.seo.title, 70);
+  const description = truncateMetadataText(a.seo.description, 170);
+  const socialTitle = truncateMetadataText(a.seo.socialTitle || title, 70);
+  const socialDescription = truncateMetadataText(a.seo.socialDescription || description, 200);
   return {
-    title: a.seo.title,
-    description: a.seo.description,
+    title,
+    description,
     authors: [{ name: a.author.name }],
     alternates: { canonical: getArticleCanonicalUrl({ slug: a.slug, canonicalUrl: a.seo.canonicalUrl }) },
     openGraph: {
       type: 'article',
       url,
       siteName: SITE_NAME,
-      title: a.seo.socialTitle || a.seo.title,
-      description: a.seo.socialDescription || a.seo.description,
+      title: socialTitle,
+      description: socialDescription,
       publishedTime: a.publishedAt,
       modifiedTime: a.updatedAt,
       authors: [a.author.name],
@@ -47,8 +51,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: image ? 'summary_large_image' : 'summary',
-      title: a.seo.socialTitle || a.seo.title,
-      description: a.seo.socialDescription || a.seo.description,
+      title: socialTitle,
+      description: socialDescription,
       images: image ? [image] : undefined,
     },
   };

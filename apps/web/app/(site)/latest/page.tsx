@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { ArticleList } from '@/components/article-list';
 import { getArticles } from '@/lib/api';
+import { getLatestDescription } from '@/lib/site';
 import { parsePage } from '@/lib/page';
 
 export const dynamic = 'force-dynamic';
@@ -14,6 +15,7 @@ export async function generateMetadata({
   const page = parsePage((await searchParams).page);
   return {
     title: page > 1 ? `Latest - Page ${page}` : 'Latest',
+    description: getLatestDescription(page),
     alternates: { canonical: page > 1 ? `/latest/page/${page}` : '/latest' },
   };
 }
